@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RecipeBanner AI — 4 Pins from a Link</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#1b3040;font:16px system-ui,sans-serif}.wrap{max-width:1150px;margin:auto;padding:35px 20px}h1{margin:0;font-size:34px}h1 span{color:#0c8b75}p{color:#64748b}.form{background:#fff;padding:24px;border-radius:16px;box-shadow:0 6px 30px #14283a0c;margin:26px 0;display:flex;flex-direction:column;gap:12px}.form-row{display:flex;gap:12px}.keyword-label{font-weight:700;font-size:14px}.keyword-help{color:#64748b;font-size:13px}.keyword-field{width:100%;min-height:75px;resize:vertical;border:1px solid #cbd5e1;border-radius:10px;padding:13px;font:inherit}input{min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:15px;font:inherit}button{background:#087e6e;color:white;border:0;border-radius:10px;padding:15px 22px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.status{min-height:24px;color:#aa4d24}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.item{background:white;padding:10px;border-radius:12px;box-shadow:0 4px 15px #14283a0c}.item canvas{display:block;width:100%;height:auto;border-radius:7px}.item button{width:100%;margin-top:10px;padding:11px;font-size:13px}.hide{display:none}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){.form-row{flex-direction:column}.grid{grid-template-columns:1fr 1fr}h1{font-size:27px}}.item label{display:block;margin-top:14px;font-size:13px;font-weight:700}.item input,.item textarea{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:14px system-ui}.item textarea{resize:vertical;min-height:125px}.item small{display:block;color:#64748b;margin-top:4px}</style><main class="wrap"><h1>RecipeBanner <span>AI</span></h1><p>Paste a recipe or AffordBase article link. Generate four Pinterest Pins: two single-photo pins with a classic title at the top, plus two double-photo pins with the title in the middle.</p><p>Supported: MealRivo, BestEverRecipes, Luncheanddinner, AffordBase, Cocina a Diario, Mesa con Recetas (mesaconrecetas.com) and Fornello di Casa (fornellodicasa.com).</p><form id="form" class="form"><div class="form-row"><input id="url" type="url" placeholder="https://www.mealrivo.com/your-recipe/" required aria-label="Article URL"><button id="generate">✦ Generate 4 Pins</button></div><label class="keyword-label" for="keywords">SEO Keywords (optional)</label><textarea id="keywords" class="keyword-field" placeholder="garlic butter chicken wraps, easy chicken dinner, quick dinner recipes" aria-label="SEO keywords separated by commas"></textarea><div class="keyword-help">Separate keywords with commas. Relevant keywords are included naturally in Pinterest titles, descriptions and the CSV export.</div></form><p id="status" class="status" role="status"></p><section id="results" class="hide"><h2>Your 4 Pins</h2><div id="grid" class="grid"></div></section><section id="csvPanel" class="hide" style="background:white;border-radius:16px;padding:24px;margin:25px 0"><h2>Pinterest Bulk CSV Export</h2><p>Download the 4 PNG Pins above, upload them to your WordPress Media Library, then paste each public PNG URL below. Pinterest needs publicly accessible image URLs.</p><label for="board">Pinterest Board name</label><input id="board" placeholder="Healthy Recipes" style="display:block;width:100%;margin:8px 0 18px"><div id="mediaFields"></div><button id="exportCsv" type="button">↓ Export Pinterest CSV</button><p id="csvStatus" role="status"></p></section></main><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RecipeBanner AI — 4 Pins from a Link</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#1b3040;font:16px system-ui,sans-serif}.wrap{max-width:1150px;margin:auto;padding:35px 20px}h1{margin:0;font-size:34px}h1 span{color:#0c8b75}p{color:#64748b}.form{background:#fff;padding:24px;border-radius:16px;box-shadow:0 6px 30px #14283a0c;margin:26px 0;display:flex;flex-direction:column;gap:12px}.form-row{display:flex;gap:12px}.keyword-label{font-weight:700;font-size:14px}.keyword-help{color:#64748b;font-size:13px}.keyword-field{width:100%;min-height:75px;resize:vertical;border:1px solid #cbd5e1;border-radius:10px;padding:13px;font:inherit}input{min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:15px;font:inherit}button{background:#087e6e;color:white;border:0;border-radius:10px;padding:15px 22px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.status{min-height:24px;color:#aa4d24}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.item{background:white;padding:10px;border-radius:12px;box-shadow:0 4px 15px #14283a0c}.item canvas{display:block;width:100%;height:auto;border-radius:7px}.item button{width:100%;margin-top:10px;padding:11px;font-size:13px}.hide{display:none}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){.form-row{flex-direction:column}.grid{grid-template-columns:1fr 1fr}h1{font-size:27px}}.item label{display:block;margin-top:14px;font-size:13px;font-weight:700}.item input,.item textarea{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:14px system-ui}.item textarea{resize:vertical;min-height:125px}.item small{display:block;color:#64748b;margin-top:4px}</style><main class="wrap"><h1>RecipeBanner <span>AI</span></h1><p>Paste a recipe or AffordBase article link. Generate four Pinterest Pins: four distinct recipe designs: two with one photo and two with photos above and below the headline.</p><p>Supported: MealRivo, BestEverRecipes, Luncheanddinner, AffordBase, Cocina a Diario, Mesa con Recetas (mesaconrecetas.com) and Fornello di Casa (fornellodicasa.com).</p><form id="form" class="form"><div class="form-row"><input id="url" type="url" placeholder="https://www.mealrivo.com/your-recipe/" required aria-label="Article URL"><button id="generate">✦ Generate 4 Pins</button></div><label class="keyword-label" for="keywords">SEO Keywords (optional)</label><textarea id="keywords" class="keyword-field" placeholder="garlic butter chicken wraps, easy chicken dinner, quick dinner recipes" aria-label="SEO keywords separated by commas"></textarea><div class="keyword-help">Separate keywords with commas. Relevant keywords are included naturally in Pinterest titles, descriptions and the CSV export.</div></form><p id="status" class="status" role="status"></p><section id="results" class="hide"><h2>Your 4 Pins</h2><div id="grid" class="grid"></div></section><section id="csvPanel" class="hide" style="background:white;border-radius:16px;padding:24px;margin:25px 0"><h2>Pinterest Bulk CSV Export</h2><p>Download the 4 PNG Pins above, upload them to your WordPress Media Library, then paste each public PNG URL below. Pinterest needs publicly accessible image URLs.</p><label for="board">Pinterest Board name</label><input id="board" placeholder="Healthy Recipes" style="display:block;width:100%;margin:8px 0 18px"><div id="mediaFields"></div><button id="exportCsv" type="button">↓ Export Pinterest CSV</button><p id="csvStatus" role="status"></p></section></main><script>
 const $=x=>document.getElementById(x);const sitePalettes={
  'mealrivo.com':['#fff6e9','#2d4039','#9b4f28','#123e39','#f3bd77'],
  'besteverrecipes.com':['#fff3f4','#521e33','#9a3b55','#652742','#ffc5d3'],
@@ -31,10 +31,10 @@ function tilePhotos(ctx,photos,x,y,w,h){if(!photos.length)return;const cols=Math
 function drawFinanceSingle(canvas,i,data,img){canvas.width=1000;canvas.height=1500;const ctx=canvas.getContext('2d'),s=pinStyle(data.brand,i);ctx.fillStyle=s.bg;ctx.fillRect(0,0,1000,1500);cover(ctx,img,0,0,1000,1020);ctx.fillStyle=s.bg;ctx.fillRect(0,980,1000,520);ctx.fillStyle=s.accent;ctx.fillRect(0,980,1000,9);ctx.textAlign='center';ctx.font='bold 27px system-ui';ctx.fillText(fornelloBrands.includes(data.brand)?fornelloPinLabels[i]:mesaBrands.includes(data.brand)?mesaPinLabels[i]:i===0?(data.brand==='affordbase.com'?'SMART MONEY TIPS':'EASY RECIPE'):'SAVE FOR LATER',500,1055);ctx.fillStyle=s.ink;const fitted=fitTitle(ctx,data.title,860,4,70,39);let y=1130;const step=Math.min(78,Math.floor(255/fitted.lines.length));for(const line of fitted.lines){ctx.fillText(line,500,y);y+=step}ctx.fillStyle=s.accent;ctx.font='bold 27px system-ui';ctx.fillText(data.brand,500,1450)}
 
 const recipeThemes=[
- {paper:'#fff8e8',ink:'#244630',accent:'#963629',gold:'#b69a60'},
- {paper:'#fff5df',ink:'#304d38',accent:'#9e302b',gold:'#b09959'},
- {paper:'#fff9e9',ink:'#244630',accent:'#963629',gold:'#b39a62'},
- {paper:'#fff5e6',ink:'#433c2b',accent:'#8d4434',gold:'#a58b59'}
+ {paper:'#fff8ea',ink:'#23432e',accent:'#8e3029',gold:'#b79c65'},
+ {paper:'#254437',ink:'#fff6df',accent:'#f6d297',gold:'#d5bd80'},
+ {paper:'#fff7e6',ink:'#253f31',accent:'#9a352a',gold:'#b69a60'},
+ {paper:'#843f32',ink:'#fff6e9',accent:'#ffe0ae',gold:'#e4bd85'}
 ];
 function recipeLanguage(brand){return fornelloBrands.includes(brand)?'it':[...mesaBrands,'cocinaadiario1.blogspot.com'].includes(brand)?'es':'en'}
 function recipeShortCopy(brand,i){
@@ -62,33 +62,61 @@ function fitPlaqueText(ctx,text,width,maxHeight,maxSize,minSize,maxLines,style,l
  }
  size=minSize;ctx.font=style+' '+size+'px Georgia,serif';lines=wrap(ctx,text,width,maxLines);return {size,lines,height:lines.length*size*leading,step:size*leading,font:ctx.font};
 }
-function drawPlaque(ctx,i,data,y,h){
- const s=recipeThemes[i],x=40,w=920;const [fallback,cta]=recipeShortCopy(data.brand,i);
- ctx.save();ctx.shadowColor='#20170f55';ctx.shadowBlur=17;ctx.shadowOffsetY=7;plaquePath(ctx,x,y,w,h);ctx.fillStyle=s.paper;ctx.fill();ctx.restore();
- plaquePath(ctx,x+13,y+12,w-26,h-24);ctx.lineWidth=3;ctx.strokeStyle=s.gold;ctx.stroke();
- plaquePath(ctx,x+24,y+23,w-48,h-46);ctx.lineWidth=2;ctx.strokeStyle=s.ink;ctx.stroke();
- sprig(ctx,103,y+105,-.48,s.ink);sprig(ctx,897,y+105,.48,s.ink);sprig(ctx,450,y+38,-1.05,s.gold);sprig(ctx,550,y+38,1.05,s.gold);
- ctx.textAlign='center';ctx.textBaseline='middle';
- const {headline,subtitle}=splitPinHeadline(data.title,fallback);
- const areaTop=y+67,areaBottom=y+h-57,areaHeight=areaBottom-areaTop,gap=12,maxWidth=760;
- const sub=fitPlaqueText(ctx,subtitle,maxWidth,Math.min(85,areaHeight*.37),36,22,3,'italic',1.13);
- const main=fitPlaqueText(ctx,headline.toLocaleUpperCase(),maxWidth,areaHeight-sub.height-gap,86,28,5,'bold',1.04);
- const contentHeight=main.height+gap+sub.height;let cursor=areaTop+Math.max(0,(areaHeight-contentHeight)/2);
- ctx.font=main.font;main.lines.forEach((line,j)=>{ctx.fillStyle=j%2===0?s.accent:s.ink;ctx.fillText(line,500,cursor+(j+.5)*main.step,maxWidth)});
- cursor+=main.height+gap;ctx.font=sub.font;ctx.fillStyle=s.ink;sub.lines.forEach((line,j)=>ctx.fillText(line,500,cursor+(j+.5)*sub.step,maxWidth));
- ctx.font='bold 24px system-ui,sans-serif';ctx.fillStyle=s.accent;ctx.fillText(cta,500,y+h-29,760);
+
+function polygon(ctx,points){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
+function diamond(ctx,x,y,r,color){ctx.fillStyle=color;polygon(ctx,[[x,y-r],[x+r,y],[x,y+r],[x-r,y]]);ctx.fill()}
+function decorativeRule(ctx,x,y,w,color){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x-15,y);ctx.moveTo(x+15,y);ctx.lineTo(x+w/2,y);ctx.stroke();diamond(ctx,x,y,6,color)}
+function drawHeadline(ctx,i,data,y,h,opts={}){
+ const s=recipeThemes[i], [fallback,cta]=recipeShortCopy(data.brand,i), {headline,subtitle}=splitPinHeadline(data.title,fallback);
+ const w=opts.width||770,top=y+(opts.top||54),bottom=y+h-(opts.bottom||59),height=bottom-top,gap=12;
+ let sub=fitPlaqueText(ctx,subtitle,w,Math.min(75,height*.34),36,22,3,'italic',1.13);
+ let main=fitPlaqueText(ctx,headline.toLocaleUpperCase(),w,height-sub.height-gap,88,28,5,'bold',1.04);
+ if(sub.size>main.size*.68){const max=Math.max(20,Math.floor(main.size*.68));sub=fitPlaqueText(ctx,subtitle,w,Math.min(75,height*.34),max,20,3,'italic',1.13);main=fitPlaqueText(ctx,headline.toLocaleUpperCase(),w,height-sub.height-gap,88,28,5,'bold',1.04)}
+ let cursor=top+Math.max(0,(height-main.height-sub.height-gap)/2);
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=main.font;
+ main.lines.forEach((line,j)=>{ctx.fillStyle=opts.alternate&&j%2===0?s.accent:s.ink;ctx.fillText(line,500,cursor+(j+.5)*main.step,w)});
+ cursor+=main.height+gap;ctx.font=sub.font;ctx.fillStyle=opts.alternate?s.ink:s.accent;sub.lines.forEach((line,j)=>ctx.fillText(line,500,cursor+(j+.5)*sub.step,w));
+ ctx.font='bold 23px system-ui,sans-serif';ctx.fillStyle=opts.alternate?s.accent:s.ink;ctx.fillText(cta,500,y+h-47,w);
 }
-function drawFooter(ctx,i,data){const s=recipeThemes[i];ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 22px system-ui,sans-serif';const label=data.brand;const w=Math.min(880,ctx.measureText(label).width+72);ctx.fillStyle=s.paper;ctx.fillRect(500-w/2,1440,w,38);ctx.fillStyle=s.ink;ctx.fillText(label,500,1459,w-24);ctx.restore()}
+function drawPlaque(ctx,i,data,y,h){
+ const s=recipeThemes[i],x=38,w=924;
+ ctx.save();ctx.shadowColor='#21190e44';ctx.shadowBlur=12;ctx.shadowOffsetY=5;plaquePath(ctx,x,y,w,h);ctx.fillStyle=s.paper;ctx.fill();ctx.restore();
+ plaquePath(ctx,x+13,y+12,w-26,h-24);ctx.lineWidth=2.5;ctx.strokeStyle=s.gold;ctx.stroke();
+ plaquePath(ctx,x+23,y+22,w-46,h-44);ctx.lineWidth=1.5;ctx.strokeStyle=s.ink;ctx.stroke();
+ sprig(ctx,94,y+108,-.45,s.ink);sprig(ctx,906,y+108,.45,s.ink);
+ sprig(ctx,447,y+35,-1.12,s.gold);sprig(ctx,553,y+35,1.12,s.gold);diamond(ctx,500,y+12,5,s.gold);
+ drawHeadline(ctx,i,data,y,h,{alternate:true,width:755,top:65,bottom:78});
+}
+function drawFooter(ctx,i,data,inset=0){const s=recipeThemes[i];ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 27px system-ui,sans-serif';const label=data.brand;const w=Math.min(880,ctx.measureText(label).width+60),y=1450-inset;ctx.fillStyle=s.paper;ctx.fillRect(500-w/2,y-23,w,46);ctx.fillStyle=s.ink;ctx.fillText(label,500,y,w-24);ctx.restore()}
+function drawDarkHeader(ctx,i,data,y,h,x=24,w=952){
+ const s=recipeThemes[i];ctx.fillStyle=s.paper;ctx.fillRect(x,y,w,h);ctx.strokeStyle=s.gold;ctx.lineWidth=2.5;ctx.strokeRect(x+16,y+16,w-32,h-32);ctx.strokeStyle=s.gold;ctx.lineWidth=1;ctx.strokeRect(x+25,y+25,w-50,h-50);
+ decorativeRule(ctx,500,y+42,160,s.gold);sprig(ctx,x+65,y+106,-.5,s.gold);sprig(ctx,x+w-65,y+106,.5,s.gold);
+ drawHeadline(ctx,i,data,y,h,{width:765,top:68,bottom:78}); 
+}
 function drawDouble(canvas,i,data,top,bottom){
  canvas.width=1000;canvas.height=1500;const ctx=canvas.getContext('2d');
  if(data.brand==='affordbase.com'){drawFinanceDouble(canvas,i,data,top,bottom);return}
- photoPanel(ctx,top,0,0,1000,585);photoPanel(ctx,bottom,0,915,1000,585);
- ctx.fillStyle=recipeThemes[i].paper;ctx.fillRect(0,585,1000,330);drawPlaque(ctx,i,data,560,380);drawFooter(ctx,i,data);
+ if(i===2){
+  photoPanel(ctx,top,0,0,1000,580);photoPanel(ctx,bottom,0,920,1000,580);
+  ctx.fillStyle=recipeThemes[i].paper;ctx.fillRect(0,580,1000,340);drawPlaque(ctx,i,data,555,390);drawFooter(ctx,i,data);
+ }else{
+  ctx.fillStyle='#fff3e2';ctx.fillRect(0,0,1000,1500);
+  photoPanel(ctx,top,24,24,952,530);photoPanel(ctx,bottom,24,946,952,530);
+  drawDarkHeader(ctx,i,data,554,392);drawFooter(ctx,i,data,12);
+ }
 }
 function drawSingle(canvas,i,data,img){
  canvas.width=1000;canvas.height=1500;const ctx=canvas.getContext('2d');
  if(data.brand==='affordbase.com'){drawFinanceSingle(canvas,i,data,img);return}
- photoPanel(ctx,img,0,0,1000,1500);drawPlaque(ctx,i,data,77,420);drawFooter(ctx,i,data);
+ if(i===0){
+  ctx.fillStyle=recipeThemes[i].paper;ctx.fillRect(0,0,1000,1500);
+  photoPanel(ctx,img,0,440,1000,1060);
+  drawPlaque(ctx,i,data,55,410);drawFooter(ctx,i,data);
+ }else{
+  ctx.fillStyle='#fcf4e1';ctx.fillRect(0,0,1000,1500);
+  photoPanel(ctx,img,24,450,952,1026);
+  drawDarkHeader(ctx,i,data,24,426);drawFooter(ctx,i,data,12);
+ }
 }
 function drawTextPin(canvas,i,data){canvas.width=1000;canvas.height=1500;const ctx=canvas.getContext('2d'),s=pinStyle(data.brand,i);ctx.fillStyle=s.bg;ctx.fillRect(0,0,1000,1500);ctx.strokeStyle=s.accent;ctx.lineWidth=5;ctx.strokeRect(55,55,890,1390);ctx.globalAlpha=.12;ctx.fillStyle=s.accent;ctx.beginPath();ctx.arc(950,50,370,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(50,1450,330,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;ctx.textAlign='center';ctx.fillStyle=s.accent;ctx.font='bold 30px system-ui';ctx.fillText(['SMART MONEY GUIDE','PLAN YOUR NEXT STEP','PERSONAL FINANCE','SAVE THIS GUIDE'][i],500,240);let size=88,lines;do{ctx.font='bold '+size+'px Georgia,serif';lines=wrap(ctx,data.title,790,12);size-=4}while(lines.length>7&&size>48);ctx.fillStyle=s.ink;const step=(size+4)*1.2;let y=700-(lines.length-1)*step/2;for(const line of lines){ctx.fillText(line,500,y);y+=step}ctx.fillStyle=s.accent;ctx.fillRect(400,1120,200,6);ctx.font='bold 32px system-ui';ctx.fillText('READ THE FULL GUIDE',500,1230);ctx.font='28px system-ui';ctx.fillText(data.brand,500,1350)}
 function formatPinCopy(topic,frames,descriptions){
