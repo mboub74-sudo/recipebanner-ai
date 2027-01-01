@@ -155,8 +155,40 @@ function makeFornelloPinCopy(topic){
 }
 function applyUserKeywords(copies,raw,brand){const lang=recipeLanguage(brand);const related={en:'Related ideas: ',es:'Ideas relacionadas: ',it:'Idee correlate: '}[lang];const keywords=[...new Set(raw.split(/[,;\n]+/).map(x=>x.trim().replace(/\s+/g," ")).filter(x=>x.length>=2&&x.length<=80))].slice(0,12);if(!keywords.length)return copies;return copies.map((copy,i)=>{const primary=keywords[i%keywords.length],secondary=keywords[(i+1)%keywords.length];let title=copy.title;if(!title.toLowerCase().includes(primary.toLowerCase())){const addition=" | "+primary;title=title.slice(0,Math.max(0,100-addition.length)).trimEnd()+addition;}let description=copy.description;const extra=[primary,secondary].filter((k,j,a)=>a.findIndex(v=>v.toLowerCase()===k.toLowerCase())===j&&!description.toLowerCase().includes(k.toLowerCase())).join(", ");if(extra)description=(description.replace(/[.\s]+$/,"")+". "+related+extra+".").slice(0,500);return {title:title.slice(0,100),description};});}
 
+function localizedHashtagKeyword(raw,lang,topic){
+ const clean=String(raw||'').replace(/^#+/,'').split(/\s+\|\s+/)[0].trim();
+ if(!clean)return '';
+ const norm=clean.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const translations={
+  'easy recipe':{en:'Easy Recipe',es:'Receta Fácil',it:'Ricetta Facile'},
+  'easy recipes':{en:'Easy Recipes',es:'Recetas Fáciles',it:'Ricette Facili'},
+  'quick recipes':{en:'Quick Recipes',es:'Recetas Rápidas',it:'Ricette Veloci'},
+  'healthy recipes':{en:'Healthy Recipes',es:'Recetas Saludables',it:'Ricette Sane'},
+  'homemade recipes':{en:'Homemade Recipes',es:'Recetas Caseras',it:'Ricette Fatte In Casa'},
+  'home cooking':{en:'Home Cooking',es:'Cocina Casera',it:'Cucina Casalinga'},
+  'christmas recipes':{en:'Christmas Recipes',es:'Recetas De Navidad',it:'Ricette Di Natale'},
+  'christmas desserts':{en:'Christmas Desserts',es:'Postres De Navidad',it:'Dolci Di Natale'},
+  'receta facil':{en:'Easy Recipe',es:'Receta Fácil',it:'Ricetta Facile'},
+  'ricetta facile':{en:'Easy Recipe',es:'Receta Fácil',it:'Ricetta Facile'}
+ };
+ if(translations[norm])return translations[norm][lang];
+ const foreign={
+  en:/\b(ricett[ae]|cucina|casaling[aoe]|soffice|fatto|dolci|natale|ricette|recet[as]+|cocina|caser[oa]s?|faciles?|saludables?|navidad|postres?|comida|cenas?)\b/i,
+  it:/\b(easy|quick|healthy|recipes?|homemade|dinner|breakfast|lunch|christmas|desserts?|cooking|how to|step by step|recetas?|cocina|caser[oa]s?|saludables?|navidad|postres?|comida|cenas?|ensaladas?)\b/i,
+  es:/\b(easy|quick|healthy|recipes?|homemade|dinner|breakfast|lunch|christmas|desserts?|cooking|how to|step by step|ricett[ae]|cucina|casaling[aoe]|soffice|fatto|dolci|natale|primi|secondi|insalata)\b/i
+ };
+ if(foreign[lang].test(norm))return '';
+ const topicNorm=String(topic||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const native={
+ en:/\b(the|with|and|for|chicken|beef|fish|salmon|garlic|butter|cheese|baked|baking|roasted|roast|grilled|cake|soup|salad|bread|sweet|spicy|crispy|creamy|pasta|budget|savings|loan|money|debt|finance|income|rent|mortgage)\b/i,
+ it:/\b(di|del|della|con|alla|al|alle|nel|fatti|fatte|casa|dolce|dolci|pandoro|panettone|cioccolato|vaniglia|veloce|veloci|facile|facili|cremos[oa]|croccante|sano|sane|pasta|risotto|gnocchi|lasagne|pollo|pesce|carne|verdure|insalata|torta|biscotti|pranzo|cena|natalizi|natalizie)\b/i,
+ es:/\b(de|del|con|para|sin|al|las|los|casera|casero|caseras|caseros|facil|faciles|rapida|rapidas|rapido|rapidos|saludable|saludables|pollo|pescado|carne|ensalada|ensaladas|verduras|arroz|postre|postres|pastel|tarta|galletas|desayuno|comida|cena|cenas|navidad|cremos[oa]|crujiente|pasta|tacos)\b/i
+ };
+ if(lang==='en'||native[lang].test(norm)||topicNorm.includes(norm))return clean;
+ return '';
+}
 function addPinHashtags(copies,data,raw){
- const lang=recipeLanguage(data.brand),finance=data.brand==='affordbase.com',topic=String(data.title||'').trim();
+ const lang=recipeLanguage(data.brand),finance=data.brand==='affordbase.com',topic=String(data.title||'').trim().split(/\s+\|\s+/)[0];
  const userWords=[...new Set(String(raw||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean))].slice(0,12);
  const taxonomy={
  en:[[/chicken/i,['ChickenRecipes','ChickenDinner']],[/salmon|fish|shrimp|seafood/i,['SeafoodRecipes','FishRecipes']],[/pasta|spaghetti|orzo/i,['PastaRecipes','PastaDinner']],[/cake|cookie|dessert|brownie/i,['DessertRecipes','HomeBaking']],[/salad/i,['SaladRecipes','HomemadeSalad']],[/soup|stew/i,['SoupRecipes','ComfortFood']],[/breakfast|pancake/i,['BreakfastRecipes','BreakfastIdeas']]],
@@ -167,8 +199,9 @@ function addPinHashtags(copies,data,raw){
  const related=finance?(/budget|expense|spending/i.test(topic)?['Budgeting','ExpenseTracking']:/saving|emergency fund/i.test(topic)?['SavingsGoals','SavingMoney']:/debt|credit|loan/i.test(topic)?['DebtManagement','CreditPlanning']:[]):taxonomy[lang].filter(([re])=>re.test(topic)).flatMap(([,tags])=>tags);
  function tag(s){const words=String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[\p{L}\p{N}]+/gu)||[];const value=words.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('');return value.length>=2?'#'+value.slice(0,60):''}
  return copies.map((copy,i)=>{
-  const selected=userWords.length?[userWords[i%userWords.length],userWords[(i+1)%userWords.length]]:[];
-  const candidates=[...selected,topic,...related,...defaults.slice(i%defaults.length),...defaults.slice(0,i%defaults.length)];
+  const selected=userWords.length?[userWords[i%userWords.length],userWords[(i+1)%userWords.length]].map(x=>localizedHashtagKeyword(x,lang,topic)).filter(Boolean):[];
+  const headline=localizedHashtagKeyword(splitPinHeadline(topic,'').headline,lang,topic);
+  const candidates=[...selected,headline,...related,...defaults.slice(i%defaults.length),...defaults.slice(0,i%defaults.length)].filter(Boolean);
   const seen=new Set(),tags=[];for(const candidate of candidates){const t=tag(candidate),key=t.toLowerCase();if(t&&!seen.has(key)){seen.add(key);tags.push(t)}if(tags.length>=4)break}
   const variation=defaults.map((_,j)=>tag(defaults[(i+j)%defaults.length])).find(t=>!seen.has(t.toLowerCase()));if(variation)tags.push(variation);
   const suffix=tags.join(' '),room=500-suffix.length-2;let body=copy.description.trim();if(body.length>room){body=body.slice(0,room+1);const cut=body.lastIndexOf(' ');if(cut>room*.8)body=body.slice(0,cut);body=body.slice(0,room-1).trimEnd().replace(/[,.!?;:]+$/,'')+'…'}
