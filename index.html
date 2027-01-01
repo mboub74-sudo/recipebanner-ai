@@ -204,8 +204,8 @@ function addPinHashtags(copies,data,raw){
   const candidates=[...selected,headline,...related,...defaults.slice(i%defaults.length),...defaults.slice(0,i%defaults.length)].filter(Boolean);
   const seen=new Set(),tags=[];for(const candidate of candidates){const t=tag(candidate),key=t.toLowerCase();if(t&&!seen.has(key)){seen.add(key);tags.push(t)}if(tags.length>=4)break}
   const variation=defaults.map((_,j)=>tag(defaults[(i+j)%defaults.length])).find(t=>!seen.has(t.toLowerCase()));if(variation)tags.push(variation);
-  const suffix=tags.join(' '),room=500-suffix.length-2;let body=copy.description.trim();if(body.length>room){body=body.slice(0,room+1);const cut=body.lastIndexOf(' ');if(cut>room*.8)body=body.slice(0,cut);body=body.slice(0,room-1).trimEnd().replace(/[,.!?;:]+$/,'')+'…'}
-  return {...copy,description:body+'\n\n'+suffix};
+  const suffix=tags.join(' '),room=500-suffix.length-1;let body=copy.description.trim();if(body.length>room){body=body.slice(0,room+1);const cut=body.lastIndexOf(' ');if(cut>room*.8)body=body.slice(0,cut);body=body.slice(0,room-1).trimEnd().replace(/[,.!?;:]+$/,'')+'…'}
+  return {...copy,description:body+' '+suffix};
  });
 }
 
